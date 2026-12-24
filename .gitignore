@@ -1,0 +1,39 @@
+
+# Compiled binaries
+bin/
+a.out
+
+# Object files
+*.o
+*.obj
+
+# Library files
+*.a
+*.so
+*.so.*
+
+# Debugging and coverage files
+*.d
+*.gcda
+*.gcno
+*.gcov
+core
+core.*
+
+# Build directories
+build/
+out/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
