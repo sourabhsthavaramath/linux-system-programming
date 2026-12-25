@@ -1,112 +1,144 @@
-
 # Linux System Programming
 
 ![C](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white)
 ![Linux](https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![POSIX](https://img.shields.io/badge/POSIX-System_Calls-0078D4?style=for-the-badge)
-![GCC](https://img.shields.io/badge/Compiler-GCC-A42E2B?style=for-the-badge)
-![Make](https://img.shields.io/badge/Build-Make-6DA55F?style=for-the-badge)
+![GCC](https://img.shields.io/badge/Compiler-GCC-blue?style=for-the-badge)
+![POSIX](https://img.shields.io/badge/Standard-POSIX-orange?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 ## Overview
 
-A collection of Linux system programming applications written in C, demonstrating low-level file operations, TCP/IP socket communication, POSIX multithreading, memory mapping, and device interaction.
+This repository contains Linux system programming implementations
+written in C, focusing on direct interaction with the Linux operating
+system through system calls and POSIX APIs.
 
-The repository focuses on understanding Linux system interfaces through practical implementations of command-line utilities, client-server communication, and framebuffer programming.
+The project demonstrates fundamental concepts such as file handling,
+TCP socket communication, multithreading, memory mapping, and
+framebuffer programming.
+
+It serves as a practical collection of low-level programming
+implementations relevant to Linux and embedded systems development.
 
 ## Key Features
 
-- Implementation of common Linux command-line utilities.
-- Low-level file handling using POSIX system calls.
-- TCP client-server communication using sockets.
-- Multithreading using POSIX threads.
-- Direct framebuffer access through Linux device files.
-- BMP image display using memory-mapped framebuffer memory.
-- Automated compilation using Makefile.
+- Implementation of common Linux file utilities
+- Low-level file handling using system calls
+- TCP client-server communication
+- Multithreading using POSIX threads
+- Memory mapping using mmap
+- Linux framebuffer programming
+- Automated compilation using Makefile
 
 ## Repository Structure
 
 ```text
 linux-system-programming/
+│
 ├── file_operations/
 │   ├── my_cat.c
 │   ├── my_cp.c
 │   ├── my_head.c
 │   ├── my_tail.c
 │   └── wc.c
+│
 ├── networking/
 │   ├── client.c
 │   └── server.c
+│
 ├── advanced/
 │   └── bmp_display.c
-├── Makefile
+│
 ├── .gitignore
+├── Makefile
+├── LICENSE
 └── README.md
 ```
 
-## Implemented Programs
+## Program Description
 
 ### 1. File Operations
 
-| Program | Description |
-|---------|-------------|
-| [my_cat.c](file_operations/my_cat.c) | Displays file contents |
-| [my_cp.c](file_operations/my_cp.c) | Copies file contents |
-| [my_head.c](file_operations/my_head.c) | Displays the beginning of a file |
-| [my_tail.c](file_operations/my_tail.c) | Displays the end of a file |
-| [wc.c](file_operations/wc.c) | Performs file content counting |
+Implementations of common Linux command-line utilities
+using low-level file operations.
 
-These programs demonstrate educational implementations of common Linux utilities using low-level file operations.
+| File | Description |
+|------|-------------|
+| `my_cat.c` | Displays the contents of a file |
+| `my_cp.c` | Copies data from one file to another |
+| `my_head.c` | Displays the initial lines of a file |
+| `my_tail.c` | Displays the final lines of a file |
+| `wc.c` | Counts lines, words, and bytes in a file |
 
-### 2. Network Programming
+### 2. Networking
 
-| Program | Description |
-|---------|-------------|
-| [client.c](networking/client.c) | TCP client communication |
-| [server.c](networking/server.c) | TCP server communication |
+TCP socket-based client-server communication using POSIX threads.
 
-```mermaid
-flowchart LR
-    A[TCP Client] <-->|Socket Communication| B[TCP Server]
-    B --> C[Request Handling]
-```
+| File | Description |
+|------|-------------|
+| `server.c` | TCP server for handling client communication |
+| `client.c` | TCP client for establishing server communication |
 
-### 3. Framebuffer Programming
+The networking programs demonstrate:
 
-| Program | Description |
-|---------|-------------|
-| [bmp_display.c](advanced/bmp_display.c) | Displays a 32-bit BMP image using Linux framebuffer memory |
+- Socket creation
+- Connection establishment
+- TCP data transmission and reception
+- Multithreaded communication
+
+### 3. Advanced System Programming
+
+| File | Description |
+|------|-------------|
+| `bmp_display.c` | Displays a compatible BMP image using the Linux framebuffer |
+
+The framebuffer implementation demonstrates:
+
+- Device file access
+- Memory mapping
+- Framebuffer interaction
+- BMP image processing
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    A[BMP Image File] --> B[Read BMP Header]
-    B --> C[Validate Image Format]
-    C --> D[Read Pixel Data]
-    D --> E[Memory-Mapped Framebuffer]
-    E --> F[Display Image]
+    A[C Application] --> B[POSIX APIs and System Calls]
+    B --> C[Linux Kernel]
+    C --> D[File System]
+    C --> E[Network Stack]
+    C --> F[Device Drivers]
+    F --> G[Framebuffer Device]
 ```
 
-The framebuffer application accesses `/dev/fb0`, retrieves display information using `ioctl()`, and maps framebuffer memory using `mmap()`.
+## Technologies Used
 
-## System Calls and APIs
+| Technology | Purpose |
+|------------|---------|
+| C | Low-level system programming |
+| Linux | Operating system environment |
+| POSIX APIs | Operating system interaction |
+| GCC | Source code compilation |
+| TCP/IP | Network communication |
+| POSIX Threads | Multithreaded execution |
+| Memory Mapping | Framebuffer memory access |
+| GNU Make | Build automation |
+| Git | Version control |
 
-| Category | System Calls / APIs |
-|----------|---------------------|
-| File Operations | `open()`, `read()`, `write()`, `close()`, `lseek()` |
-| Networking | `socket()`, `bind()`, `listen()`, `accept()`, `connect()` |
-| Multithreading | POSIX pthread APIs |
-| Memory Mapping | `mmap()`, `munmap()` |
-| Device Control | `ioctl()` |
+## Prerequisites
 
-## Development Environment
+- Linux operating system
+- GCC compiler
+- GNU Make
+- Git
 
-- Programming Language: C
-- Operating System: Linux
-- Compiler: GCC
-- Build Tool: GNU Make
-- Interfaces: POSIX and Linux system APIs
-- Version Control: Git
+On Ubuntu or Debian-based distributions:
 
-## Build Instructions
+```bash
+sudo apt update
+sudo apt install build-essential git
+```
+
+## Getting Started
 
 ### Clone the Repository
 
@@ -115,81 +147,145 @@ git clone https://github.com/sourabhsthavaramath/linux-system-programming.git
 cd linux-system-programming
 ```
 
-### Compile the Programs
+### Compile All Programs
 
 ```bash
 make
 ```
 
-Compiled executables are generated in the `bin/` directory.
+All generated executable files are stored in the `bin/` directory.
 
-### Clean Compiled Binaries
+### Clean Build Files
 
 ```bash
 make clean
+```
+
+### Rebuild All Programs
+
+```bash
+make clean
+make
 ```
 
 ## Usage
 
 ### File Operations
 
+Display file contents:
+
 ```bash
-./bin/my_cat file.txt
-./bin/my_cp source.txt destination.txt
-./bin/my_head file.txt
-./bin/my_tail file.txt
-./bin/wc file.txt
+./bin/my_cat sample.txt
 ```
+
+Copy a file:
+
+```bash
+./bin/my_cp source.txt destination.txt
+```
+
+Display initial lines:
+
+```bash
+./bin/my_head sample.txt
+```
+
+Display final lines:
+
+```bash
+./bin/my_tail sample.txt
+```
+
+Display file statistics:
+
+```bash
+./bin/wc sample.txt
+```
+
+Replace the example filenames with actual files available
+on your system.
 
 ### TCP Client-Server Communication
 
-Start the server in one terminal:
+Open two separate terminal windows.
+
+Terminal 1 - Start the server:
 
 ```bash
 ./bin/server
 ```
 
-Run the client in another terminal:
+Terminal 2 - Start the client:
 
 ```bash
 ./bin/client
 ```
 
-Ensure the client and server network configuration matches before running.
+Default network configuration:
 
-### Framebuffer Image Display
+| Parameter | Value |
+|-----------|-------|
+| Protocol | TCP |
+| IP Address | 127.0.0.1 |
+| Port | 9734 |
 
-```bash
-./bin/bmp_display image.bmp
+```mermaid
+flowchart LR
+    A[TCP Client] <-->|TCP Socket Communication| B[TCP Server]
 ```
+
+Use `Ctrl+C` to terminate the programs.
+
+### Framebuffer Programming
+
+The BMP display program requires a Linux system with an
+accessible framebuffer device.
 
 Requirements:
 
-- Linux system with framebuffer support.
-- Access to `/dev/fb0`.
-- A compatible 32-bit BMP image.
-- Image dimensions within the display resolution.
+- Accessible `/dev/fb0` device
+- Compatible framebuffer pixel format
+- Compatible 32-bit BMP image
 
-## Concepts Demonstrated
+The framebuffer example may not work in environments
+where framebuffer hardware is unavailable, including
+some virtual machines and WSL configurations.
 
-- Linux system programming
-- POSIX system calls
+## System Programming Concepts Demonstrated
+
 - File descriptors
-- Low-level file I/O
-- Socket programming
-- TCP/IP communication
-- POSIX multithreading
-- Memory-mapped device access
+- File input/output
+- System calls
+- TCP socket programming
+- Client-server architecture
+- POSIX threads
+- Inter-thread communication
+- Memory mapping
 - Linux device files
-- Error handling
-- Automated compilation
+- Framebuffer programming
+- Build automation
 
-## Project Scope
+## Learning Objectives
 
-This repository contains educational implementations of Linux system programming concepts. The applications are intended to demonstrate fundamental system interfaces rather than provide complete replacements for standard GNU/Linux utilities.
+- Understand interaction between user-space applications
+  and the Linux kernel.
+- Gain practical experience with Linux system calls.
+- Understand low-level file operations.
+- Develop socket-based networking applications.
+- Explore multithreaded programming using POSIX threads.
+- Understand memory mapping and device-level access.
+- Practice modular repository organization and build automation.
+
+## License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
 
 ## Author
 
-**Sourabh B Sthavaramath**
+**Sourabh B. Sthavaramath**
 
-[GitHub Profile](https://github.com/sourabhsthavaramath)
+Embedded Systems | Embedded C | Embedded Linux | System Programming
+
+GitHub: [sourabhsthavaramath](https://github.com/sourabhsthavaramath)
